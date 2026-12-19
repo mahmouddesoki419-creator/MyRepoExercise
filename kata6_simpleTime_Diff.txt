@@ -1,0 +1,54 @@
+// 19 / 12 / 2026
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+public class Solution
+{
+    public static string solve(string[] arr)
+    {
+                  //calculate the difference between the largest silent time 
+        if (arr.Length == 1) { return "23:59"; }
+
+        List<int> timesList = new List<int>();
+
+        foreach (string t in arr)
+        {
+            string[] parts = t.Split(':');
+          
+            //difference between it and parse() __ TryParse dont allows to Exception if the input not an int
+            int.TryParse(parts[0], out int h);
+            int m = int.Parse(parts[1]);
+
+            int total = h * 60 + m;
+
+            if (!timesList.Contains(total)) { timesList.Add(total); }
+        }
+
+        timesList.Sort();     //  "06:25" , "14:51", "15:30" , "15:34"  , "21:14"
+                             //   385 , 891 , 930 , 934 , 1274        (1274 - 385)
+        int[] arrMinutes = timesList.ToArray();
+
+        List<int> listTimeDifference = new List<int>();
+
+        for (int i = 1; i < arrMinutes.Length; i++)
+        {
+            int timeDiff = (arrMinutes[i] - arrMinutes[i - 1]) - 1;
+            listTimeDifference.Add(timeDiff);
+        }
+
+        const int minutesDay = 24 * 60;
+        int firstTime = arrMinutes[0];
+        int lastTime = arrMinutes[arrMinutes.Length - 1];
+        int wrapDiff = (minutesDay - lastTime) + firstTime - 1;
+        listTimeDifference.Add(wrapDiff);
+
+        int maxDiff = listTimeDifference.Max();
+        int resultHrs = maxDiff / 60;
+        int resultMins = maxDiff % 60;
+
+        return $"{resultHrs:D2}:{resultMins:D2}";
+    }
+}
