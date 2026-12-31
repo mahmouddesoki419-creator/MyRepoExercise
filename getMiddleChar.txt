@@ -1,0 +1,48 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+
+namespace ConsoleApp2
+{
+    //Get the middle Character ---------------- #18 zero level 2
+    internal class Program
+    {
+
+
+        public static string GetMiddle(string str)
+        {
+            string result = "";
+
+            if(str.Length % 2 == 0)
+            {
+                char ch1 = str[(str.Length / 2) - 1];
+                char ch2 = str[str.Length / 2];
+                result = $"{ch1}{ch2}";
+
+            }
+            else if(str.Length % 2 == 1)
+            {
+                char ch = str[((str.Length - 1) / 2)]; //testing
+                result = $"{ch}";
+            }
+
+            return result;// dd
+
+            //return string.IsNullOrEmpty(str) ? str : str.Substring((str.Length - 1) / 2 , 2 - str.Length % 2);  //3  , 1  ~> testing  = t ________ 1 , 2 ~> test = es
+
+        }
+        
+
+        static void Main(string[] args)
+        {
+            string str = "testingy"; 
+
+            Console.WriteLine($"The middle Char is: " + GetMiddle(str));
+        }
+
+
+    }
+}

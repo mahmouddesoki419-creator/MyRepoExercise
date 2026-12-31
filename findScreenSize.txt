@@ -1,0 +1,43 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+
+namespace ConsoleApp2
+{
+    //find Screen size ---------------- #20 zero level 2
+    internal class Program
+    {
+        
+        public  static string findScreenSize(int width , string ratio) //1024
+        {
+            string size = "";
+
+            int i = ratio.IndexOf(':');
+
+            int wratio = Convert.ToInt32(ratio.Substring(0 , i));//4
+
+            int hratio = Convert.ToInt32(ratio.Substring(i + 1));//3
+
+            int hight = (width * hratio) / wratio;
+
+            size = $"{width} * {hight}";
+
+            return size;    
+        }
+
+        static void Main(string[] args)
+        {
+            int width = 1024;
+            string ratio = "4 : 3";
+
+            string sizeRatio = findScreenSize(width, ratio);
+
+            Console.WriteLine($"the ratio of string is : {sizeRatio}");
+        }
+
+
+    }
+}

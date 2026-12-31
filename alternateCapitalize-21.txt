@@ -1,0 +1,80 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+
+namespace ConsoleApp2
+{
+    //alternate Capitalization ---------------- #21 zero level 2
+    internal class Program
+    {
+        
+      
+        public static string[] Capitalize(string s)
+        {
+            string[] arrStr = new string[2];
+
+            string tempStr = "";
+
+            for(int i = 0; i < arrStr.Length; i++)
+            {
+                for(int j = 0; j < s.Length; j++) //abcdef
+                {
+                    if(i == 0)
+                    {
+                        if (j % 2 == 0)
+                        {
+                            tempStr += Char.ToUpper(s[j]);
+                        }
+                        else
+                        {
+                            tempStr += s[j];
+                        }
+                    }
+                    else if (i == 1)
+                    {
+                        if (j % 2 == 1)
+                        {
+                            tempStr += Char.ToUpper(s[j]);
+                        }
+                        else
+                        {
+                            tempStr += s[j];
+                        }
+                    }
+                }
+
+                arrStr[i] = tempStr;
+                tempStr = "";
+            }
+
+            return arrStr;
+        }
+
+        static void Main(string[] args)
+        {
+            string str = "abcdef";
+
+            Console.Write($"the state chars of string is : ");
+
+            foreach(string item in Capitalize(str))
+            {
+                if(item == Capitalize(str)[1])
+                {
+                    Console.Write($"{item}");
+                }
+                else
+                {
+                    Console.Write($"{item} , ");
+                }
+            }
+
+        }
+
+
+
+
+    }
+}

@@ -1,0 +1,49 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp2
+{
+    //Sum of Integers In String  ---------------- #16 zero level 2
+    internal class Program
+    {
+
+
+        public static int sumOfUmbersInString(string str) //C4t5 are 4m4z1ng.//                                                   
+        {
+            int result = 0;
+
+            int currentNumber = 0;
+
+
+            foreach(char ch in str)
+            {
+                if(char.IsDigit(ch))
+                {
+                    currentNumber = currentNumber * 10 + (ch - '0');
+                }
+                else
+                {
+                    result += currentNumber;
+                    currentNumber = 0;
+                }
+            }
+
+            result += currentNumber;
+            
+            return result;
+        }        
+
+        static void Main(string[] args)
+        {
+            string str = "C4t5 are 4m4z1ng.";  //C4t5 are 4m4z1ng.
+
+
+            Console.WriteLine($"the sum Numbers is ===> {sumOfUmbersInString(str)}");
+        }
+
+
+    }
+}

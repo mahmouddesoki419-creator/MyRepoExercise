@@ -1,0 +1,54 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp2
+{
+    //String Doubles ---------------- #17 zero level 2
+    internal class Program
+    {
+
+
+        public static string doubles(string str) //abbac
+                                                 //c
+        {
+            if(String.IsNullOrEmpty(str))
+            {
+                return String.Empty;
+            }
+
+
+
+            StringBuilder sb = new StringBuilder();
+
+           foreach(char current in str)
+           {
+
+                if(sb.Length == 0 || current != sb[sb.Length - 1])
+                {
+                    sb.Append(current);
+                }
+                else
+                {
+                    sb.Length--; //Delete last Char directly 
+                }
+           }
+
+
+            return sb.ToString(); 
+        }        
+
+        static void Main(string[] args)
+        {
+            string str = "abbac";
+
+
+            Console.WriteLine($"the string is ===> {doubles(str)}");
+            //Console.WriteLine($"Result is +===>  {str.Substring(0 , 0)}");
+        }
+
+
+    }
+}
